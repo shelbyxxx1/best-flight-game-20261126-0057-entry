@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202c2b">
+  <meta name="description" content="Canyon Courier — a golden-hour bush flying adventure. An original, offline flight game.">
+  <title>Canyon Courier · Wayfarer Air Service</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Canyon Courier flight game">
+    <canvas id="view" aria-label="A bush plane flying through a red-rock canyon"></canvas>
+    <div id="interface">
+      <header class="masthead">
+        <div class="brand"><span class="brand-mark">W<span>✦</span></span><span>WAYFARER<small>AIR SERVICE / EST. 1978</small></span></div>
+        <div class="conditions"><span class="sun-dot"></span> GOLDEN HOUR <span class="divider">/</span> SECTOR 07<small>36° 14′ N &nbsp; 112° 04′ W &nbsp; · &nbsp; WIND 240° / 06 KT</small></div>
+      </header>
+      <section class="telemetry" aria-label="Flight telemetry"><div><span>ALT <small>FT AGL</small></span><strong id="alt">0012</strong></div><div><span>SPD <small>KNOTS</small></span><strong id="speed">000</strong></div><div><span>HDG <small>MAG</small></span><strong id="heading">000<span>°</span></strong></div></section>
+      <div id="navigation"><span id="nav-label">DEPARTURE · DUSTY CREEK</span><strong id="nav-distance">RWY 36</strong></div>
+      <div id="mission-tracker" hidden><div class="tracker-eyebrow">ACTIVE CONTRACT <span id="mission-count">01 / 03</span></div><h2 id="mission-name">The scenic route</h2><p id="objective">Fly through the illuminated rings.</p><div class="tracker-stats"><span id="score">00000 PTS</span><span id="timer">00:00</span></div></div>
+      <section id="start-screen" class="screen start-screen">
+        <div class="eyebrow"><span></span> A LITTLE PLANE. A BIG WILDERNESS.</div>
+        <h1>CANYON<br><span>COURIER</span><span class="title-period">.</span></h1>
+        <p class="intro">No roads. No shortcuts.<br>Just you, a good wing, and the last light.</p>
+        <div class="contracts" role="group" aria-label="Choose a mission">
+          <button class="contract selected" data-mission="rings"><span class="contract-number">01</span><span><strong>Ring run</strong><small>FOLLOW THE RIVER</small></span><span class="contract-icon">◎</span></button>
+          <button class="contract" data-mission="delivery"><span class="contract-number">02</span><span><strong>Canyon delivery</strong><small>BRING IT HOME</small></span><span class="contract-icon">↗</span></button>
+          <button class="contract" data-mission="rescue"><span class="contract-number">03</span><span><strong>Search & rescue</strong><small>LEAVE NO ONE BEHIND</small></span><span class="contract-icon">＋</span></button>
+        </div>
+        <button id="start-button" class="primary">TAKE TO THE SKY <span>↗</span></button>
+        <div class="start-hint">PRESS ENTER TO DEPART <span>·</span> HEADPHONES RECOMMENDED</div>
+      </section>
+      <div id="postcard"><span>THE REDROCK FRONTIER</span><strong>Some deliveries<br>are worth the detour.</strong><small>FLIGHT LOG — NO. 007</small></div>
+      <section id="pause-screen" class="screen modal" hidden><div class="eyebrow">HOLDING PATTERN</div><h1>TAKE A<br>BREATHER.</h1><p>The canyon will still be here.</p><button id="resume-button" class="primary">RESUME FLIGHT <span>↗</span></button><p class="modal-hint">P / ESC TO RESUME · R TO RESTART</p></section>
+      <section id="end-screen" class="screen end-screen" hidden><div class="eyebrow" id="result-eyebrow">CONTRACT COMPLETE / DUSTY CREEK</div><h1 id="result-title">PRECIOUS<br>CARGO.</h1><p id="result-description">Another delivery. Another story to tell.</p><div class="result-stamp" id="result-stamp">DELIVERED</div><div class="result-stats"><div><small>SORTIE SCORE</small><strong id="result-score">02450</strong></div><div><small>FLIGHT TIME</small><strong id="result-time">03:42</strong></div><div><small>FUEL REMAINING</small><strong id="result-fuel">76%</strong></div></div><button id="restart-button" class="primary">ONE MORE FLIGHT <span>↗</span></button><p class="modal-hint">PRESS R TO FLY AGAIN</p></section>
+      <div id="flight-banner" hidden>LANDED</div>
+      <div id="warning" hidden>STALL · LOWER THE NOSE</div>
+      <div id="flight-tip" hidden>SHIFT TO THROTTLE UP · ↑ TO ROTATE AT 50 KNOTS</div>
+      <footer class="control-strip"><span><kbd>↑ ↓</kbd> PITCH <kbd>← →</kbd> BANK</span><span><kbd>SHIFT / CTRL</kbd> THROTTLE</span><span><kbd>SPACE</kbd> BRAKE</span><span><kbd>C</kbd> CAMERA</span><span><kbd>P</kbd> PAUSE</span><button id="mute-button" aria-label="Toggle sound"><kbd>M</kbd> SOUND ON</button><button id="help-button" aria-label="Show all controls">? FLIGHT MANUAL</button></footer>
+      <section id="manual" hidden><button id="close-help" aria-label="Close flight manual">×</button><div class="eyebrow">THE WAYFARER FIELD GUIDE</div><h2>Your wings, explained.</h2><p><b>Arrow keys / WASD:</b> pitch and bank. Up / W raises the nose. W / S also gently adjusts power. <b>Shift / Ctrl:</b> throttle. <b>Q / E:</b> rudder. <b>Space:</b> airbrake / wheel brakes.</p><p><b>Mouse:</b> move inside the view to bank toward the cursor and pitch. Wheel adjusts throttle. Keyboard steering takes priority; moving outside the view releases mouse steering.</p><p>Accelerate past 50 knots, then gently raise the nose. Keep speed above 46 knots to avoid a stall. For a landing, line up with the striped runway, reduce power, keep wings level, and touch down below 90 knots with a gentle descent. The runway refuels your aircraft.</p><p><b>Ring run:</b> cross all six beacons in order. <b>Delivery:</b> fly out to the cargo waypoint, then return and land on the runway. <b>Rescue:</b> find the orange smoke and land on the nearby flat clearing.</p><p><b>C:</b> chase / cockpit. <b>P / Escape:</b> pause. <b>M:</b> mute. <b>R:</b> restart. <b>Enter:</b> depart / resume.</p></section>
+    </div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

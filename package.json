@@ -1,0 +1,15 @@
+{
+  "name": "canyon-courier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An original offline golden-hour bush-flying game for make.fun.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.ts",
+    "test": "node tests/flight.mjs && node tests/static.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "build": "MAKEFUN_OUTPUT_DIR=out node main.ts"
+  },
+  "engines": { "node": ">=22.18.0" }
+}
